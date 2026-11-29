@@ -46,11 +46,13 @@ public final class Intake {
                 gate.setPosition(0.4);
                 gateUp = !gateUp;
             } else {
-                gate.setPosition(0.2);
+                gate.setPosition(0.27);
                 gateUp = !gateUp;
             }
         }
     }
+
+
 
     public boolean flowerUp = true;
 

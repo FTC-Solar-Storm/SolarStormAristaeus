@@ -386,6 +386,9 @@ public class dominantHiveAuto extends LinearOpMode {
         AutoInfoStorage.autoEndPose = drive.localizer.getPose();
 
         while (opModeIsActive()) {
+            drive.updatePoseEstimate();
+            AutoInfoStorage.autoEndPose = drive.localizer.getPose();
+
             telemetry.addData("X: ", drive.localizer.getPose().position.x);
             telemetry.addData("Y: ", drive.localizer.getPose().position.y);
             telemetry.addData("Heading: ", Math.toDegrees(drive.localizer.getPose().heading.toDouble()));

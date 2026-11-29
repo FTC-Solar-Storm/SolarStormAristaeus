@@ -29,7 +29,7 @@ public class Shooter {
 
     private final DcMotorEx flywheel1, flywheel2;
 
-    private final Servo rightShooterHood, leftShooterHood;
+    public final Servo rightShooterHood, leftShooterHood;
 
     private final TankDrive drive;
 
