@@ -233,6 +233,20 @@ public class SSMyRobot {
     public Action raiseRamp() { return new RaiseRamp(); }
 
 
+    public class waitTip implements Action {
+        @Override
+        public boolean run(@NonNull TelemetryPacket pack) {
+            if (camera.detectTip()) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+    public Action waitTip() { return new waitTip(); }
+
+
+
     // ==========================================
     // ROBOT UPDATE ACTION
     // ==========================================

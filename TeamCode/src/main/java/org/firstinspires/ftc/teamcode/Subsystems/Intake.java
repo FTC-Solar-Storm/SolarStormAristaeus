@@ -17,7 +17,7 @@ public final class Intake {
     public DcMotorEx intakeMotor;
     public DcMotor transfer;
 
-
+    public Servo rgb;
 
     public Servo flower;
 
@@ -36,6 +36,8 @@ public final class Intake {
         gate = hardwareMap.get(Servo.class, "gate");
         flower = hardwareMap.get(Servo.class, "flower");
         nectarGate = hardwareMap.get(Servo.class, "nectarGate");
+        rgb = hardwareMap.get(Servo.class, "rgb");
+
     }
 
     public boolean gateUp = true;
@@ -46,7 +48,7 @@ public final class Intake {
                 gate.setPosition(0.4);
                 gateUp = !gateUp;
             } else {
-                gate.setPosition(0.27);
+                gate.setPosition(0.22);
                 gateUp = !gateUp;
             }
         }

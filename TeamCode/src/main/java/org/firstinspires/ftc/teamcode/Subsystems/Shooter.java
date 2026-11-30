@@ -726,7 +726,7 @@ public class Shooter {
         );
 
         double rightHoodPos = clamp(
-                -0.612+0.0382*x-3.48E-4*x*x+0.05, //add 0.05 offset 11/21
+                -0.612+0.0382*x-3.48E-4*x*x, //add 0.05 offset 11/21; change it to -0 offset 11/29
 
                 0.0,
                 1.0

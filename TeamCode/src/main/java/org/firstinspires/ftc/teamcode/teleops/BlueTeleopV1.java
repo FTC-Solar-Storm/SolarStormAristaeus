@@ -18,7 +18,8 @@ public class BlueTeleopV1 extends LinearOpMode {
     public static double nectarTransferPower = 0.6;
     public static double pollenTransferPower = 0.8;
     public boolean nectarGateOpen = false;
-
+    public boolean gateOpen = false;
+    public boolean flowerDown = false;
     private Pose2d initialPose = new Pose2d(0,0,0);
     @Override
     public void runOpMode() {
@@ -38,10 +39,10 @@ public class BlueTeleopV1 extends LinearOpMode {
         waitForStart();
 
         // Reset starting position to (0, 0, 0)
-        drive.localizer.setPose(new Pose2d(0, 0, 0));
-        if (drive.localizer instanceof PinpointLocalizer) {
-            ((PinpointLocalizer) drive.localizer).driver.resetPosAndIMU();
-        }
+        drive.localizer.setPose(initialPose);
+        //if (drive.localizer instanceof PinpointLocalizer) {
+        //    ((PinpointLocalizer) drive.localizer).driver.resetPosAndIMU();
+        //}
         boolean hiveAlignActive= false;
 
         while (opModeIsActive()) {
@@ -63,19 +64,41 @@ public class BlueTeleopV1 extends LinearOpMode {
             if (gamepad2.aWasPressed() || gamepad1.aWasPressed()) {
                 shooter.autoSetRPMFromDistance();
             }
-            //intake.moveGate(gamepad1.rightBumperWasPressed());
+            //intake.moveGate();
             //intake.moveGate(gamepad2.xWasPressed());
+            if (gamepad1.rightBumperWasPressed() || gamepad2.xWasPressed()) {
+                if (!gateOpen) {
+                    intake.gate.setPosition(0.22);
+                    gateOpen = true;
+                } else {
+                    intake.gate.setPosition(0.4);
+
+                    gateOpen = false;
+                }
+            }
 
             //intake.moveFlower(gamepad1.leftBumperWasPressed());
+            if (gamepad1.leftBumperWasPressed()) {
+                if (flowerDown) {
+                    intake.flower.setPosition(0.85);
+                    flowerDown = false;
+                } else {
+                    intake.flower.setPosition(0.3);
+                    flowerDown = true;
+                }
+            }
             //intake.moveNectar(gamepad2.yWasPressed());
             if (gamepad2.yWasPressed()) {
-                nectarGateOpen = !nectarGateOpen;
+                //nectarGateOpen = !nectarGateOpen;
                 if (nectarGateOpen) {
                     //open
+                    intake.nectarGate.setPosition(1);
+                    nectarGateOpen = false;
 
                 } else {
                     //close
-
+                    intake.nectarGate.setPosition(0.83);
+                    nectarGateOpen = true;
                 }
             }
 
@@ -92,6 +115,11 @@ public class BlueTeleopV1 extends LinearOpMode {
                 );
             }
 
+            if (nectarGateOpen) {
+                intake.rgb.setPosition(0.5);
+            } else {
+                intake.rgb.setPosition(0.288);
+            }
 
             if (drive.localizer.getPose().position.x > 0) {
                 shooter.setHiveTarget(Shooter.HiveTarget.BLUE_HIVE_TOP);
@@ -119,6 +147,7 @@ public class BlueTeleopV1 extends LinearOpMode {
                 shooter.spin();
                 if (gamepad2.left_trigger>0.1) {
                     if (nectarGateOpen) {
+
                         intakePower = nectarTransferPower;
                         intake.intakeMotor.setPower(intakePower);
                         intake.left.setPower(-intakePower);
@@ -129,6 +158,8 @@ public class BlueTeleopV1 extends LinearOpMode {
                         intake.left.setPower(-intakePower);
                         intake.right.setPower(intakePower);
                     }
+                    intake.gate.setPosition(0.22);
+                    gateOpen = true;
                 } else {
                     intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
                     intake.intakeMotor.setPower(intakePower);

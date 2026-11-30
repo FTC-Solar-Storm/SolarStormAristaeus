@@ -1,28 +1,20 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.roadrunner.SleepAction;
-import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.acmerobotics.roadrunner.Action;
-import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Subsystems.CameraLL;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
-import org.firstinspires.ftc.teamcode.TankDrive;
-import org.opencv.core.Mat;
 
 
-@Autonomous(name = "DominantHiveAuto", group = "Autonomous")
-public class dominantHiveAuto extends LinearOpMode {
+@Autonomous(name = "DominantHiveAutoBlue", group = "Autonomous")
+public class dominantHiveAutoBlue extends LinearOpMode {
 
     private boolean firstTilt = false;
     private TankDrive drive;
