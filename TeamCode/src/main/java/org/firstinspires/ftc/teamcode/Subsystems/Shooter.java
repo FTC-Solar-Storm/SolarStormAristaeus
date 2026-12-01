@@ -48,7 +48,8 @@ public class Shooter {
     public double trackingL=0;
     private double exterTurn=1;
     private boolean previousDpadUp, previousDpadDown;
-
+    public double RPMOffsetPositiveHF =0;
+    public double RPMOffsetNegativeHF =0;
     // AUTOMATIC DISTANCE SHOOTER MODE
     private boolean distanceShooterActive = false;
 
@@ -685,6 +686,7 @@ public class Shooter {
 
     public void autoSetShooterFromDistance() {
         trackingL=Math.sqrt(TRACKING_Y_0*TRACKING_Y_0+TRACKING_X_0*TRACKING_X_0);
+        double offset=0;
         if (drive != null) {
 
             drive.updatePoseEstimate();
@@ -704,6 +706,12 @@ public class Shooter {
                     //selectedHiveTarget.x - pose.position.x,
                     //selectedHiveTarget.y - pose.position.y
             );
+
+            if (pose.position.x>0) {
+                offset=RPMOffsetPositiveHF;
+            } else {
+                offset=RPMOffsetNegativeHF;
+            }
         }
         // end of editing on adding correction FX 11/18.26
 
@@ -711,9 +719,9 @@ public class Shooter {
 
         // CALCULATE FLYWHEEL TARGET SPEEDS
 
-        double leftSpeed = 3.24 * x + 1637;
+        double leftSpeed = 3.24 * x + 1637+offset;
 
-        double rightSpeed = 2.09 * x + 1766;
+        double rightSpeed = 2.09 * x + 1766+offset;
 
         // CALCULATE HOOD POSITIONS
 

@@ -207,6 +207,16 @@ public class BlueTeleopV1_5 extends LinearOpMode {
             // Telemetry Display
             pose = drive.localizer.getPose();
 
+            if (gamepad2.dpadUpWasPressed()){
+                if (pose.position.x>0) shooter.RPMOffsetPositiveHF+=50;
+                else shooter.RPMOffsetNegativeHF+=50;
+            }
+
+            if (gamepad2.dpadDownWasPressed()){
+                if (pose.position.x>0) shooter.RPMOffsetPositiveHF-=50;
+                else shooter.RPMOffsetNegativeHF-=50;
+            }
+
             telemetry.addLine("========== ROBOT ODOM POSE ==========");
             telemetry.addData("Pose X (in)", "%.2f", pose.position.x);
             telemetry.addData("Pose Y (in)", "%.2f", pose.position.y);
