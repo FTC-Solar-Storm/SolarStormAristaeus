@@ -37,10 +37,10 @@ public class dominantHiveAutoRed extends LinearOpMode {
 
     private Pose2d backupFStart = new Pose2d(21, -38.9, Math.toRadians(-139));
 
-    private Pose2d flowerReady = new Pose2d(24, -40.9, Math.toRadians(95) + Math.PI);
-    private Pose2d flowerFinish = new Pose2d(34, -38.9, Math.toRadians(45)+ Math.PI);
+    private Pose2d flowerReady = new Pose2d(29, -40.9, Math.toRadians(95) + Math.PI);
+    private Pose2d flowerFinish = new Pose2d(36, -38.9, Math.toRadians(45)+ Math.PI);
 
-    private Pose2d flowerIntake = new Pose2d(24.5, -55, Math.toRadians(90)+ Math.PI);
+    private Pose2d flowerIntake = new Pose2d(20.5, -59, Math.toRadians(90)+ Math.PI);
     private Pose2d flowerOut = new Pose2d(24.5, -49, Math.toRadians(90)+ Math.PI);
 
 
@@ -50,8 +50,8 @@ public class dominantHiveAutoRed extends LinearOpMode {
 
     private Pose2d secondShotPos = new Pose2d(-61, -10, 0+ Math.PI);
 
-    private Pose2d secondFlowerReady = new Pose2d(-38, -21, Math.toRadians(1)+ Math.PI);
-    private Pose2d secondFlowerIntake = new Pose2d(-57, -22.3, Math.toRadians(5)+ Math.PI);
+    private Pose2d secondFlowerReady = new Pose2d(-36, -21, Math.toRadians(1)+ Math.PI);
+    private Pose2d secondFlowerIntake = new Pose2d(-59, -22.3, Math.toRadians(5)+ Math.PI);
     private Pose2d secondFlowerOut = new Pose2d(-54, -21.3, Math.toRadians(5)+ Math.PI);
 
     private Pose2d secondFlowerReverse = new Pose2d(-40, -12, Math.toRadians(90)+ Math.PI);
@@ -97,7 +97,7 @@ public class dominantHiveAutoRed extends LinearOpMode {
                                 myRobot.spinFlywheels(),
                                 myRobot.openGate(),
                                 new SleepAction(0.8),
-                                myRobot.setIntakePower(0.7),
+                                myRobot.setIntakePower(0.65),
                                 new SleepAction(2.8),
                                 myRobot.setIntakePower(0.8),
                                 myRobot.closeGate(),
@@ -151,7 +151,7 @@ public class dominantHiveAutoRed extends LinearOpMode {
 
 
                                 drive.actionBuilder(drive.localizer.getPose())
-                                        .splineTo(flowerIntake.position, flowerIntake.heading, new TranslationalVelConstraint(15))
+                                        .splineTo(flowerIntake.position, flowerIntake.heading, new TranslationalVelConstraint(35))
                                         //.setReversed(true)
                                         //.splineTo(flowerReady.position, flowerReady.heading)
                                         .build(),
@@ -246,11 +246,11 @@ public class dominantHiveAutoRed extends LinearOpMode {
                             //myRobot.lowerRamp(),
                             myRobot.openGate(),
                             new SleepAction(0.9),
-                            myRobot.setIntakePower(0.7),
+                            myRobot.setIntakePower(0.5),
                             new SleepAction(1),
                             myRobot.setIntakePower(0.2),
 
-                            new SleepAction(0.8),
+                            new SleepAction(0.7),
                             myRobot.setIntakePower(0.8),
                             new SleepAction(1.2),
                             myRobot.closeGate()
@@ -268,7 +268,7 @@ public class dominantHiveAutoRed extends LinearOpMode {
             Actions.runBlocking(
                     new SequentialAction(
                             drive.actionBuilder(drive.localizer.getPose())
-                                    .splineTo(secondFlowerIntake.position, secondFlowerIntake.heading, new TranslationalVelConstraint(15))
+                                    .splineTo(secondFlowerIntake.position, secondFlowerIntake.heading, new TranslationalVelConstraint(25))
                                     .build(),
                             new SleepAction(1)
 
@@ -319,13 +319,13 @@ public class dominantHiveAutoRed extends LinearOpMode {
                             myRobot.openGate(),
                             new SleepAction(0.5),
 
-                            myRobot.setIntakePower(0.7),
+                            myRobot.setIntakePower(0.5),
                             new SleepAction(1),
-                            myRobot.setIntakePower(0.2),
+                            myRobot.setIntakePower(-0.2),
 
-                            new SleepAction(0.8),
-                            myRobot.setIntakePower(0.8),
-                            new SleepAction(1.5),
+                            new SleepAction(0.4),
+                            myRobot.setIntakePower(0.7),
+                            new SleepAction(1.9),
                             myRobot.closeGate(),
                             myRobot.stopFlywheels(),
                             myRobot.lowerRamp()

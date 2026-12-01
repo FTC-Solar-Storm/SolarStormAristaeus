@@ -46,7 +46,7 @@ public class Shooter {
     public double trackPosX =0 ;
     public double trackPosY = 0;
     public double trackingL=0;
-
+    private double exterTurn=1;
     private boolean previousDpadUp, previousDpadDown;
 
     // AUTOMATIC DISTANCE SHOOTER MODE
@@ -573,7 +573,7 @@ public class Shooter {
 
         lastHeadingOffsetDeg = Math.toDegrees(headingErrorRad);
         double forwardMove =1;
-        double turnAngle = lastHeadingOffsetDeg+Math.copySign(5,lastHeadingOffsetDeg);
+        double turnAngle = lastHeadingOffsetDeg+Math.copySign(exterTurn,lastHeadingOffsetDeg);
         Actions.runBlocking(
                 drive.actionBuilder(currentPose)
                         .splineTo(new Vector2d(currentPose.position.x+forwardMove*Math.cos(currentPose.heading.toDouble()+Math.toRadians(turnAngle))

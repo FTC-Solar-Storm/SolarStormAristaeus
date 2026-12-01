@@ -130,7 +130,7 @@ public class RedTeleopV1 extends LinearOpMode {
             }
 
             if (gamepad1.backWasPressed()) {
-                drive.localizer.setPose(new Pose2d(62.25, 59.14, 0));
+                drive.localizer.setPose(new Pose2d(-62.25, -59.14, Math.toRadians(180)));
             }
             if (gamepad1.left_stick_y + gamepad1.left_stick_x + gamepad1.right_stick_x > 0.1) {
                 intake.gate.setPosition(0.4);
