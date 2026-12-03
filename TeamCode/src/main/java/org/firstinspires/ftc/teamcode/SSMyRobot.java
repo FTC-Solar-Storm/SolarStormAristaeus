@@ -72,6 +72,26 @@ public class SSMyRobot {
     }
     public Action autoSetShooterFromDistance() { return new AutoSetShooterFromDistance(); }
 
+    public class SetStaticShooter implements Action {
+        private final double leftVelocity, rightVelocity, leftHoodPos, rightHoodPos;
+
+        public SetStaticShooter(double leftVelocity, double rightVelocity, double leftHoodPos, double rightHoodPos) {
+            this.leftVelocity = leftVelocity;
+            this.rightVelocity = rightVelocity;
+            this.leftHoodPos = leftHoodPos;
+            this.rightHoodPos = rightHoodPos;
+        }
+
+        @Override
+        public boolean run(@NonNull TelemetryPacket pack) {
+            shooter.setStaticShooter(leftVelocity, rightVelocity, leftHoodPos, rightHoodPos);
+            return false;
+        }
+    }
+    public Action setStaticShooter(double leftVelocity, double rightVelocity, double leftHoodPos, double rightHoodPos) {
+        return new SetStaticShooter(leftVelocity, rightVelocity, leftHoodPos, rightHoodPos);
+    }
+
     public class SetHiveTarget implements Action {
         private final Shooter.HiveTarget target;
 

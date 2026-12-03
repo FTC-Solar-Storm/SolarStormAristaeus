@@ -719,9 +719,9 @@ public class Shooter {
 
         // CALCULATE FLYWHEEL TARGET SPEEDS
 
-        double leftSpeed = 3.24 * x + 1637+offset;
+        double leftSpeed = 3.24 * x + 1687+offset;
 
-        double rightSpeed = 2.09 * x + 1766+offset;
+        double rightSpeed = 2.09 * x + 1800+offset;
 
         // CALCULATE HOOD POSITIONS
 
@@ -756,6 +756,15 @@ public class Shooter {
     public void autoSetRPMFromDistance() {
 
         autoSetShooterFromDistance();
+    }
+
+    public void setStaticShooter(double leftVelocity, double rightVelocity, double leftHoodPos, double rightHoodPos) {
+        leftTargetVelocity = leftVelocity;
+        rightTargetVelocity = rightVelocity;
+        distanceShooterActive = true;
+
+        leftShooterHood.setPosition(clamp(leftHoodPos, 0.0, 1.0));
+        rightShooterHood.setPosition(clamp(rightHoodPos, 0.0, 1.0));
     }
 
     // ==========================================
