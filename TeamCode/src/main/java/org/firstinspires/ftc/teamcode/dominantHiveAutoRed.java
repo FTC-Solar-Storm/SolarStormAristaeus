@@ -25,6 +25,8 @@ public class dominantHiveAutoRed extends LinearOpMode {
     private Intake intake;
     private CameraLL camera;
     private Pose2d startPose = new Pose2d(59.7,-16.26 , Math.toRadians(0));
+    private Pose2d startPose2 = new Pose2d(56.7,-16.26 , Math.toRadians(0));
+
     private Pose2d backup = new Pose2d(50, -13, Math.toRadians(0));//new Pose2d(-53, 16, Math.toRadians(180));
 
     //private Pose2d backupTurn = new Pose2d(-53.7, 16.7, Math.toRadians(75)); //heading 103 for corner
@@ -58,7 +60,9 @@ public class dominantHiveAutoRed extends LinearOpMode {
 
     private Pose2d park = new Pose2d(-40, -45, Math.toRadians(90)+ Math.PI);
 
+    private Pose2d flowerFinish2 = new Pose2d(34, -38.9, Math.toRadians(45)+ Math.PI);
 
+    private Pose2d park2 = new Pose2d(-24,-59,Math.toRadians(15)+ Math.PI);
 
 
     @Override
@@ -188,7 +192,7 @@ public class dominantHiveAutoRed extends LinearOpMode {
                                 .splineTo(aprilCheck.position, aprilCheck.heading, new TranslationalVelConstraint(20))
 
                                 .build(),
-                        //new SleepAction(0.5),
+                        new SleepAction(0.5),
                         //myRobot.raiseRamp(),
                         myRobot.setIntakePower(0)
                 )
@@ -200,7 +204,7 @@ public class dominantHiveAutoRed extends LinearOpMode {
 
         drive.updatePoseEstimate();
         AutoInfoStorage.autoEndPose = drive.localizer.getPose();
-        camera.audienceSide = false;
+        camera.audienceSide = true;
 
 
 
@@ -208,25 +212,76 @@ public class dominantHiveAutoRed extends LinearOpMode {
         //==================================================================================================
         //==========================================IF STATEMENT========================================================
         if (!camera.detectTip()) {
-            Actions.runBlocking(
+            telemetry.addData("Detect? ", "noTip");
+            telemetry.addData("limelight? ", camera.detectTip());
 
-                    drive.actionBuilder(drive.localizer.getPose())
-                            .setReversed(true)
-                            .splineTo(flowerReady.position, Math.toRadians(-140) + Math.PI, new TranslationalVelConstraint(20))
-                            .splineTo(backup.position, Math.toRadians(180) + Math.PI, new TranslationalVelConstraint(15))
-                            .setReversed(false)
-                            .splineTo(startPose.position, startPose.heading, new TranslationalVelConstraint(15))
-                            .build()
+            telemetry.update();
+            Actions.runBlocking(
+                new SequentialAction(
+                        myRobot.raiseRamp(),
+                        drive.actionBuilder(drive.localizer.getPose())
+                                .setReversed(true)
+                                .splineTo(flowerReady.position, Math.toRadians(-140) + Math.PI, new TranslationalVelConstraint(20))
+                                .splineTo(backup.position, Math.toRadians(140) + Math.PI, new TranslationalVelConstraint(20))
+                                .setReversed(false)
+                                .splineTo(startPose.position, startPose.heading, new TranslationalVelConstraint(20))
+                                .build()   ,
+                        myRobot.alignToHiveV2(),
+                        new SleepAction(0.1),
+                        myRobot.alignToHiveV2(),
+                        myRobot.autoSetShooterFromDistance(),
+                        myRobot.spinFlywheels(),
+                        myRobot.openGate(),
+                        new SleepAction(0.8),
+                        myRobot.setIntakePower(0.65),
+                        new SleepAction(2.8),
+                        myRobot.setIntakePower(0.8),
+                        myRobot.closeGate(),
+                        myRobot.stopFlywheels()
+                )
+
 
 
             );
 
             drive.updatePoseEstimate();
             AutoInfoStorage.autoEndPose = drive.localizer.getPose();
+
+
+
+
+            drive.updatePoseEstimate();
+            AutoInfoStorage.autoEndPose = drive.localizer.getPose();
+
+            Actions.runBlocking(
+                    drive.actionBuilder(drive.localizer.getPose())
+                            .setReversed(true)
+                            .splineTo(backup.position, Math.toRadians(150))
+                            .build()
+
+            );
+            drive.updatePoseEstimate();
+            AutoInfoStorage.autoEndPose = drive.localizer.getPose();
+
+            Actions.runBlocking(
+                    drive.actionBuilder(drive.localizer.getPose())
+
+                            .splineTo(flowerFinish2.position, Math.toRadians(-135) + Math.PI, new TranslationalVelConstraint(25))
+                            .splineTo(park2.position, park2.heading, new TranslationalVelConstraint(25))
+                            .build()
+
+            );
+            drive.updatePoseEstimate();
+            AutoInfoStorage.autoEndPose = drive.localizer.getPose();
+
             //==========================================================================================================================================
         } else  { //===============================================================================================================================
             //============================================================================================================================================
             shooter.setHiveTarget(Shooter.HiveTarget.RED_HIVE_BOTTOM);
+            telemetry.addData("Detect? ", "Tipped");
+            telemetry.addData("limelight? ", camera.detectTip());
+
+            telemetry.update();
 
             Actions.runBlocking(
                     new SequentialAction(

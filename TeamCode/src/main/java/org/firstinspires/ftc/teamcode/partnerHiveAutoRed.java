@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Subsystems.CameraLL;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
@@ -18,6 +19,8 @@ public class partnerHiveAutoRed extends LinearOpMode {
 
     private boolean firstTilt = false;
     private TankDrive drive;
+    private ElapsedTime generalTimer = new ElapsedTime();
+
     private AutoInfoStorage info;
     private SSMyRobot myRobot;
     private Shooter shooter;
@@ -56,6 +59,7 @@ public class partnerHiveAutoRed extends LinearOpMode {
         camera.Alliance = "Red";
         //shooter.setHiveTarget(Shooter.HiveTarget.BLUE_HIVE_BOTTOM);
         waitForStart();
+        generalTimer.reset();
 
         info.autoEndPose = startPose;
         //myRobot.updateRobot();
@@ -160,15 +164,17 @@ public class partnerHiveAutoRed extends LinearOpMode {
                             new SleepAction(1),
                             myRobot.setIntakePower(0.2),
 
-                            new SleepAction(0.8),
+                            new SleepAction(1),
                             myRobot.setIntakePower(0.8),
-                            new SleepAction(1.5),
+                            new SleepAction(2),
                             myRobot.closeGate(),
                             myRobot.stopFlywheels(),
-                            myRobot.lowerRamp()
+                            myRobot.raiseRamp(),
+                            myRobot.setIntakePower(0)
 
 
-                    )
+
+                            )
 
             );
             drive.updatePoseEstimate();

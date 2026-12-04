@@ -234,9 +234,13 @@ public class SSMyRobot {
 
 
     public class waitTip implements Action {
+        //private final double time;
+        //public waitTip(double time) {
+        //    this.time = time;
+        //}
         @Override
         public boolean run(@NonNull TelemetryPacket pack) {
-            if (camera.detectTip()) {
+            if (camera.detectTip()){// && time<20) {
                 return true;
             } else {
                 return false;

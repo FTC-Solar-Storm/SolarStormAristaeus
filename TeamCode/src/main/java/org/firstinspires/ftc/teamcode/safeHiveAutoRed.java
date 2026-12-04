@@ -39,7 +39,7 @@ public class safeHiveAutoRed extends LinearOpMode {
     private Pose2d flowerReady = new Pose2d(24, -40.9, Math.toRadians(95)+ Math.PI);
     private Pose2d flowerFinish = new Pose2d(34, -38.9, Math.toRadians(45)+ Math.PI);
 
-    private Pose2d flowerIntake = new Pose2d(24.5, -55, Math.toRadians(90)+ Math.PI);
+    private Pose2d flowerIntake = new Pose2d(20.5, -59, Math.toRadians(90)+ Math.PI);
     private Pose2d flowerOut = new Pose2d(24.5, -49, Math.toRadians(90)+ Math.PI);
 
 
@@ -153,14 +153,16 @@ public class safeHiveAutoRed extends LinearOpMode {
 
 
         Actions.runBlocking(
-               // new SequentialAction(
+                new SequentialAction(
                         drive.actionBuilder(drive.localizer.getPose())
                                 .setReversed(true)
                                 .splineTo(flowerFinish.position, Math.toRadians(-135) + Math.PI, new TranslationalVelConstraint(25))
                                 //.setReversed(false)
                                 //.splineTo(flowerIntake.position, flowerIntake.heading, new TranslationalVelConstraint(10))
-                                .build()
-//                )
+                                .build(),
+                        myRobot.setIntakePower(0),
+                        myRobot.raiseRamp()
+                )
 
 
 
@@ -172,16 +174,16 @@ public class safeHiveAutoRed extends LinearOpMode {
 
         Actions.runBlocking(
                 new SequentialAction(
-                        myRobot.raiseRamp(),
+
                         drive.actionBuilder(drive.localizer.getPose())
 
                                 .splineTo(park.position, park.heading, new TranslationalVelConstraint(20))
 
-                                .build(),
+                                .build()
                         //new SleepAction(0.5),
                         //myRobot.raiseRamp(),
 
-                        myRobot.setIntakePower(0)
+
                 )
 
 

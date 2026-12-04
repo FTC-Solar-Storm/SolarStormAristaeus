@@ -153,14 +153,13 @@ public class safeHiveAutoBlue extends LinearOpMode {
 
 
         Actions.runBlocking(
-               // new SequentialAction(
+                new SequentialAction(
                         drive.actionBuilder(drive.localizer.getPose())
                                 .setReversed(true)
                                 .splineTo(flowerFinish.position, Math.toRadians(-135), new TranslationalVelConstraint(25))
                                 //.setReversed(false)
                                 //.splineTo(flowerIntake.position, flowerIntake.heading, new TranslationalVelConstraint(10))
-                                .build()
-//                )
+                                .build())
 
 
 
@@ -177,11 +176,10 @@ public class safeHiveAutoBlue extends LinearOpMode {
 
                                 .splineTo(park.position, park.heading, new TranslationalVelConstraint(20))
 
-                                .build(),
+                                .build()
                         //new SleepAction(0.5),
                         //myRobot.raiseRamp(),
-                        myRobot.raiseRamp(),
-                        myRobot.setIntakePower(0)
+
                 )
 
 
