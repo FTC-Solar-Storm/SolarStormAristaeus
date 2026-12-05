@@ -50,6 +50,9 @@ public class Shooter {
     private boolean previousDpadUp, previousDpadDown;
     public double RPMOffsetPositiveHF =0;
     public double RPMOffsetNegativeHF =0;
+
+    public double AngleOffsetPositiveHF=0;
+    public double AngleOffsetNegativeHF=0;
     // AUTOMATIC DISTANCE SHOOTER MODE
     private boolean distanceShooterActive = false;
 
@@ -539,6 +542,7 @@ public class Shooter {
 
     public boolean hiveAutoAlign() {
         trackingL=Math.sqrt(TRACKING_Y_0*TRACKING_Y_0+TRACKING_X_0*TRACKING_X_0);
+        double angleOffset=0;
         drive.updatePoseEstimate();
 
         Pose2d currentPose = drive.localizer.getPose();
@@ -571,10 +575,15 @@ public class Shooter {
         while (headingErrorRad < -Math.PI) {
             headingErrorRad += 2.0 * Math.PI;
         }
+        if (rx>0) {
+            angleOffset=AngleOffsetPositiveHF;
+        } else {
+            angleOffset=AngleOffsetNegativeHF;
+        }
 
         lastHeadingOffsetDeg = Math.toDegrees(headingErrorRad);
         double forwardMove =1;
-        double turnAngle = lastHeadingOffsetDeg+Math.copySign(exterTurn,lastHeadingOffsetDeg);
+        double turnAngle = lastHeadingOffsetDeg+Math.copySign(exterTurn,lastHeadingOffsetDeg)+angleOffset;
         Actions.runBlocking(
                 drive.actionBuilder(currentPose)
                         .splineTo(new Vector2d(currentPose.position.x+forwardMove*Math.cos(currentPose.heading.toDouble()+Math.toRadians(turnAngle))

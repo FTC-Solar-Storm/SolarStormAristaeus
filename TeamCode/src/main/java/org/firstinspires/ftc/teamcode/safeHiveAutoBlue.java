@@ -45,7 +45,7 @@ public class safeHiveAutoBlue extends LinearOpMode {
 
 
 
-    private Pose2d park = new Pose2d(24,59,Math.toRadians(15));
+    private Pose2d park = new Pose2d(24,53,Math.toRadians(15));
 
 
 

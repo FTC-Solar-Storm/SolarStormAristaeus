@@ -23,7 +23,7 @@ public class BlueTeleopV1_5 extends LinearOpMode {
 
     //resets====================================
     public Pose2d pose1 = new Pose2d(61,9.5,0);
-    public Pose2d pose2 = new Pose2d(-9,60.5,Math.toRadians(90));
+    //public Pose2d pose2 = new Pose2d(-9,60.5,Math.toRadians(90));
     public Pose2d currentPose = new Pose2d(0,0,0);
     //========================================
 
@@ -148,13 +148,13 @@ public class BlueTeleopV1_5 extends LinearOpMode {
                         currentPose.position.x - pose1.position.x,
                         currentPose.position.y - pose1.position.y
                 );
-
+                /*
                 double distance2 = Math.hypot(
                         currentPose.position.x - pose2.position.x,
                         currentPose.position.y - pose2.position.y
                 );
-
-                drive.localizer.setPose(distance1 < distance2 ? pose1 : pose2);
+                */
+                drive.localizer.setPose(pose1);
             }
 
 
@@ -217,6 +217,18 @@ public class BlueTeleopV1_5 extends LinearOpMode {
                 else shooter.RPMOffsetNegativeHF-=50;
             }
 
+            if (gamepad2.dpadLeftWasPressed()){
+                if (pose.position.x>0) shooter.AngleOffsetPositiveHF+=2;
+                else shooter.AngleOffsetNegativeHF+=2;
+            }
+
+            if (gamepad2.dpadRightWasPressed()){
+                if (pose.position.x>0) shooter.AngleOffsetPositiveHF-=2;
+                else shooter.AngleOffsetNegativeHF-=2;
+            }
+
+
+
             telemetry.addLine("========== ROBOT ODOM POSE ==========");
             telemetry.addData("Pose X (in)", "%.2f", pose.position.x);
             telemetry.addData("Pose Y (in)", "%.2f", pose.position.y);
@@ -228,7 +240,15 @@ public class BlueTeleopV1_5 extends LinearOpMode {
                     shooter.getSelectedHiveTarget().name);
             telemetry.addData("Target X", "%.2f", shooter.getSelectedHiveTarget().x);
             telemetry.addData("Target Y", "%.2f", shooter.getSelectedHiveTarget().y);
-
+            if (pose.position.x>0) {
+                telemetry.addLine("Positive Half Field!");
+                telemetry.addData("RPM offset ", shooter.RPMOffsetPositiveHF);
+                telemetry.addData("Angle offset ", shooter.AngleOffsetPositiveHF);
+            } else {
+                telemetry.addLine("Negative Half Field!");
+                telemetry.addData("RPM offset ", shooter.RPMOffsetNegativeHF);
+                telemetry.addData("Angle offset ", shooter.AngleOffsetNegativeHF);
+            }
             // Distance to selected Hive
             telemetry.addData("Distance to Hive", "%.2f",
                     shooter.getHiveDistance());
