@@ -79,7 +79,7 @@ public class partnerHiveAutoBlue extends LinearOpMode {
                            // new SleepAction(0.1),
                             myRobot.autoSetShooterFromDistance(),
 
-                            myRobot.waitTip(),
+                            myRobot.seeHive(),
                             myRobot.spinFlywheels(),
                             //myRobot.lowerRamp(),
                             myRobot.openGate(),
@@ -204,7 +204,8 @@ public class partnerHiveAutoBlue extends LinearOpMode {
                             new SleepAction(0.5),
                             drive.actionBuilder(drive.localizer.getPose())
                                     .splineTo(park.position, park.heading)
-                                    .build()
+                                    .build(),
+                            myRobot.setIntakePower(0)
 
 
 

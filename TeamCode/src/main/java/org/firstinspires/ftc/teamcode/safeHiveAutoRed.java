@@ -45,7 +45,7 @@ public class safeHiveAutoRed extends LinearOpMode {
 
 
 
-    private Pose2d park = new Pose2d(-24,-59,Math.toRadians(15)+ Math.PI);
+    private Pose2d park = new Pose2d(-24,-58,Math.toRadians(15)+ Math.PI);
 
 
 

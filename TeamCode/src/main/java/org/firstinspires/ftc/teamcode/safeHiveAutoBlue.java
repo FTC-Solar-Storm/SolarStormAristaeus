@@ -159,7 +159,13 @@ public class safeHiveAutoBlue extends LinearOpMode {
                                 .splineTo(flowerFinish.position, Math.toRadians(-135), new TranslationalVelConstraint(25))
                                 //.setReversed(false)
                                 //.splineTo(flowerIntake.position, flowerIntake.heading, new TranslationalVelConstraint(10))
-                                .build())
+                                .build(),
+                        myRobot.setIntakePower(0),
+                        myRobot.raiseRamp()
+
+                )
+
+
 
 
 

@@ -42,7 +42,7 @@ public final class CameraLL {
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()) {
             for (LLResultTypes.FiducialResult fid : result.getFiducialResults()) {
-                if (Objects.equals(Alliance, "Blue")){
+                if (Alliance.equals("Blue")){
                     if ((PARAMS.BLUE_AUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && audienceSide) || (PARAMS.BLUE_NOTAUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && !audienceSide)) {
                         PARAMS.tip = false;
                         return false;
@@ -61,6 +61,30 @@ public final class CameraLL {
         return true;
 
     }
+
+//    public boolean hiveAvailable() {
+//        LLResult result2 = limelight.getLatestResult();
+//        if (result2 != null && result2.isValid()) {
+//            for (LLResultTypes.FiducialResult fid : result2.getFiducialResults()) {
+//                if (Alliance.equals("Blue")){
+//                    if ((PARAMS.BLUE_AUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && audienceSide) || (PARAMS.BLUE_NOTAUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && !audienceSide)) {
+//                        PARAMS.tip = false;
+//                        return true;
+//                        //break;
+//                    }
+//                } else {
+//                    if ((PARAMS.RED_AUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && audienceSide) || (PARAMS.RED_NOTAUD_TARGET_TAG_ID.contains(fid.getFiducialId()) && !audienceSide)) {
+//                        PARAMS.tip = false;
+//                        return true;
+//                        //break;
+//                    }
+//
+//                }
+//            }
+//        }
+//        return false;
+
+    //}
 
 
 

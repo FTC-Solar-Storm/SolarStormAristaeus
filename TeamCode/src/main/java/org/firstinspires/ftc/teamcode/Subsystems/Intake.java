@@ -13,7 +13,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
  * Intake subsystem - controls intake motor and gate servo
  */
 public final class Intake {
-    public ElapsedTime generalTimer = new ElapsedTime();
+    public final ElapsedTime timer= new ElapsedTime();
+
 
     public final Telemetry telemetry;
     public DcMotorEx intakeMotor;
@@ -27,11 +28,14 @@ public final class Intake {
 
     public CRServo right, left;
     public Servo gate;
+    public boolean gateUp = true;
+    public boolean flowerUp = true;
+    public boolean nectarUp = true;
 
     // ==================== CONSTRUCTOR ====================
     public Intake(HardwareMap hardwareMap, Telemetry telemetry) {
         this.telemetry = telemetry;
-
+        //generalTimer
         right = hardwareMap.get(CRServo.class, "rightIntakeServo");
         left = hardwareMap.get(CRServo.class, "leftIntakeServo");
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
@@ -39,10 +43,11 @@ public final class Intake {
         flower = hardwareMap.get(Servo.class, "flower");
         nectarGate = hardwareMap.get(Servo.class, "nectarGate");
         rgb = hardwareMap.get(Servo.class, "rgb");
+        timer.reset();
 
     }
 
-    public boolean gateUp = true;
+
 
     public void moveGate(boolean gatebutton) {
         if (gatebutton) {
@@ -57,12 +62,19 @@ public final class Intake {
     }
 
     public void resetTimer() {
-        generalTimer.reset();
+        timer.reset();
+    }
+
+    public boolean passingTime (double second){
+        if (timer.seconds()>second){
+            return true;
+        } else {
+            return false;
+        }
     }
 
 
 
-    public boolean flowerUp = true;
 
     public void moveFlower(boolean flowerbutton) {
         if (flowerbutton) {
@@ -76,7 +88,7 @@ public final class Intake {
         }
     }
 
-    public boolean nectarUp = true;
+
 
     public void moveNectar(boolean nectarbutton) {
         if (nectarbutton) {

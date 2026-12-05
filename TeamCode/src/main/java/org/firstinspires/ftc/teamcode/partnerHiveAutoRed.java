@@ -79,7 +79,7 @@ public class partnerHiveAutoRed extends LinearOpMode {
                            // new SleepAction(0.1),
                             myRobot.autoSetShooterFromDistance(),
 
-                            myRobot.waitTip(),
+                            myRobot.seeHive(),
                             myRobot.spinFlywheels(),
                             //myRobot.lowerRamp(),
                             myRobot.openGate(),

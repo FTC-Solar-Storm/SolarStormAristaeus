@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
 
-@Autonomous(name = "ParkingAuto", group = "Autonomous")
+@Autonomous(name = "ParkingAutoBlue", group = "Autonomous")
 public class parkingAutoBlue extends LinearOpMode {
 
 
@@ -24,7 +24,7 @@ public class parkingAutoBlue extends LinearOpMode {
     private CameraLL camera;
     private SSMyRobot myRobot;
     private Pose2d startPose = new Pose2d(68.6,60 , Math.toRadians(180));
-    private Pose2d zone = new Pose2d(44, 60, Math.toRadians(180));
+    private Pose2d zone = new Pose2d(56, 60, Math.toRadians(180));
 
 
     @Override

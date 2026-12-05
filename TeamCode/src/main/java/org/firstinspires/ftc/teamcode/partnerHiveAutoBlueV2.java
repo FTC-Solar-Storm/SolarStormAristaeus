@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 
 
-@Autonomous(name = "PartnerHiveAutoBlueV2", group = "Autonomous")
+@Autonomous(name = "PartnerHiveAutoBlueV2-instacrash", group = "Autonomous")
 public class partnerHiveAutoBlueV2 extends LinearOpMode {
 
     private boolean firstTilt = false;
@@ -61,6 +61,7 @@ public class partnerHiveAutoBlueV2 extends LinearOpMode {
         waitForStart();
 //        generalTimer.reset();
 //
+        intake.resetTimer();
         info.autoEndPose = startPose;
         //myRobot.updateRobot();
         drive.updatePoseEstimate();
@@ -69,20 +70,19 @@ public class partnerHiveAutoBlueV2 extends LinearOpMode {
         telemetry.addData("Heading: ", Math.toDegrees(drive.localizer.getPose().heading.toDouble()));
         telemetry.update();
         drive.updatePoseEstimate();
-            camera.audienceSide = true;
-            shooter.setHiveTarget(Shooter.HiveTarget.BLUE_HIVE_TOP);
+        camera.audienceSide = true;
+        shooter.setHiveTarget(Shooter.HiveTarget.BLUE_HIVE_TOP);
 
         Actions.runBlocking(
                 new SequentialAction(
 
                         myRobot.autoSetShooterFromDistance(),
-
-                        myRobot.waitTip()
+                        myRobot.seeHiveV2()
                 )
         );
 
 
-        if (intake.generalTimer.seconds() < 18) {
+        if (!intake.passingTime(17)) {
 
             Actions.runBlocking(
                     new SequentialAction(

@@ -25,7 +25,7 @@ public class SSMyRobot {
     public final FtcDashboard dashboard;
 
     private final CameraLL camera;
-    public ElapsedTime generalTimer = new ElapsedTime();
+    //public ElapsedTime generalTimer = new ElapsedTime();
 
     public SSMyRobot(HardwareMap hardwareMap, TankDrive drive, Intake intake, Shooter shooter, Pose2d startPose, CameraLL camera) {
         this.myHardwareMap = hardwareMap;
@@ -33,7 +33,7 @@ public class SSMyRobot {
         this.intake = intake;
         this.shooter = shooter;
         this.dashboard = FtcDashboard.getInstance();
-        this.generalTimer.reset();
+        //this.generalTimer.reset();
         this.camera = camera;
 
         if (this.drive != null && startPose != null) {
@@ -233,52 +233,48 @@ public class SSMyRobot {
     public Action raiseRamp() { return new RaiseRamp(); }
 
 
-    public class waitTip implements Action {
+    public class SeeHive implements Action {
+
+        @Override
+        public boolean run(@NonNull TelemetryPacket pack) {
+            if (!camera.detectTip()){
+                return false;
+            }
+            return true;
+        }
+    }
+    public Action seeHive() { return new SeeHive(); }
+
+
+    public class SeeHiveV2 implements Action {
         //private final double time;
         //public waitTip(double time) {
         //    this.time = time;
         //}
         @Override
         public boolean run(@NonNull TelemetryPacket pack) {
-            if (camera.detectTip()){// && time<20) {
-                return true;
-            } else {
+            if (!camera.detectTip() || intake.passingTime(17)){// && time<20) {
                 return false;
+            } else {
+                return true;
             }
         }
     }
-    public Action waitTip() { return new waitTip(); }
-
-
-    public class waitTipV2 implements Action {
-        //private final double time;
-        //public waitTip(double time) {
-        //    this.time = time;
-        //}
-        @Override
-        public boolean run(@NonNull TelemetryPacket pack) {
-            if (camera.detectTip()){// && time<20) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-    }
-    public Action waitTipV2() { return new waitTipV2(); }
+    public Action seeHiveV2() { return new SeeHiveV2(); }
 
 
 
 
-    public class resetTimer implements Action {
+    public class ResetTimer implements Action {
 
         @Override
         public boolean run(@NonNull TelemetryPacket pack) {
-            intake.generalTimer.reset();
+            intake.resetTimer();
             return false;
 
         }
     }
-    public Action resetTimer() { return new resetTimer(); }
+    public Action resetTimer() { return new ResetTimer(); }
 
 
 
