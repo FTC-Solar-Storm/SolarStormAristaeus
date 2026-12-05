@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
  * Intake subsystem - controls intake motor and gate servo
  */
 public final class Intake {
+    public ElapsedTime generalTimer = new ElapsedTime();
 
     public final Telemetry telemetry;
     public DcMotorEx intakeMotor;
@@ -52,6 +54,10 @@ public final class Intake {
                 gateUp = !gateUp;
             }
         }
+    }
+
+    public void resetTimer() {
+        generalTimer.reset();
     }
 
 

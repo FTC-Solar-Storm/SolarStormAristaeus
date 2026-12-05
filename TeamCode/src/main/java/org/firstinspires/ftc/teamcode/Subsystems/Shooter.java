@@ -46,7 +46,7 @@ public class Shooter {
     public double trackPosX =0 ;
     public double trackPosY = 0;
     public double trackingL=0;
-    private double exterTurn=1;
+    private double exterTurn=0.1;
     private boolean previousDpadUp, previousDpadDown;
     public double RPMOffsetPositiveHF =0;
     public double RPMOffsetNegativeHF =0;

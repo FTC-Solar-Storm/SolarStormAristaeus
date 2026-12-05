@@ -75,8 +75,8 @@ public final class TankDrive {
         public double trackWidthTicks = 8124.8;
 
         // feedforward parameters (in tick units)
-        public double kS = 1.4;
-        public double kV = 0.0003773837490774318;
+        public double kS = 1.12449037665405; //1.4;
+        public double kV = 0.00036320809982031966; //0.0003773837490774318;
         public double kA = 0.0001;
 
         // path profile parameters (in inches)
