@@ -40,7 +40,6 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.robotcore.internal.opmode.OpModeMeta;
-import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.OTOSLocalizer;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.TankDrive;
@@ -128,16 +127,16 @@ public final class TuningOpModes {
         if (DISABLED) return;
 
         DriveViewFactory dvf;
-        if (DRIVE_CLASS.equals(MecanumDrive.class)) {
+        if (DRIVE_CLASS.equals(ThreeDeadWheelLocalizer.MecanumDrive.class)) {
             dvf = hardwareMap -> {
-                MecanumDrive md = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
+                ThreeDeadWheelLocalizer.MecanumDrive md = new ThreeDeadWheelLocalizer.MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
                 LazyImu lazyImu = md.lazyImu;
 
                 List<EncoderGroup> encoderGroups = new ArrayList<>();
                 List<EncoderRef> leftEncs = new ArrayList<>(), rightEncs = new ArrayList<>();
                 List<EncoderRef> parEncs = new ArrayList<>(), perpEncs = new ArrayList<>();
-                if (md.localizer instanceof MecanumDrive.DriveLocalizer) {
-                    MecanumDrive.DriveLocalizer dl = (MecanumDrive.DriveLocalizer) md.localizer;
+                if (md.localizer instanceof ThreeDeadWheelLocalizer.MecanumDrive.DriveLocalizer) {
+                    ThreeDeadWheelLocalizer.MecanumDrive.DriveLocalizer dl = (ThreeDeadWheelLocalizer.MecanumDrive.DriveLocalizer) md.localizer;
                     encoderGroups.add(new LynxQuadratureEncoderGroup(
                             hardwareMap.getAll(LynxModule.class),
                             Arrays.asList(dl.leftFront, dl.leftBack, dl.rightFront, dl.rightBack)
@@ -181,10 +180,10 @@ public final class TuningOpModes {
 
                 return new DriveView(
                     DriveType.MECANUM,
-                        MecanumDrive.PARAMS.inPerTick,
-                        MecanumDrive.PARAMS.maxWheelVel,
-                        MecanumDrive.PARAMS.minProfileAccel,
-                        MecanumDrive.PARAMS.maxProfileAccel,
+                        ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.inPerTick,
+                        ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.maxWheelVel,
+                        ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.minProfileAccel,
+                        ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.maxProfileAccel,
                         encoderGroups,
                         Arrays.asList(
                                 md.leftFront,
@@ -200,9 +199,9 @@ public final class TuningOpModes {
                         perpEncs,
                         lazyImu,
                         md.voltageSensor,
-                        () -> new MotorFeedforward(MecanumDrive.PARAMS.kS,
-                                MecanumDrive.PARAMS.kV / MecanumDrive.PARAMS.inPerTick,
-                                MecanumDrive.PARAMS.kA / MecanumDrive.PARAMS.inPerTick),
+                        () -> new MotorFeedforward(ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.kS,
+                                ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.kV / ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.inPerTick,
+                                ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.kA / ThreeDeadWheelLocalizer.MecanumDrive.PARAMS.inPerTick),
                         0
                 );
             };

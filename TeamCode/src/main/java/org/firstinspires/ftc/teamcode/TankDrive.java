@@ -75,8 +75,8 @@ public final class TankDrive {
         public double trackWidthTicks = 8124.8;
 
         // feedforward parameters (in tick units)
-        public double kS = 1.4;
-        public double kV = 0.0003773837490774318;
+        public double kS = 1.12449037665405; //1.4;
+        public double kV = 0.00036320809982031966; //0.0003773837490774318;
         public double kA = 0.0001;
 
         // path profile parameters (in inches)
@@ -194,7 +194,7 @@ public final class TankDrive {
             meanRightVel /= rightEncs.size();
 
             FlightRecorder.write("TANK_LOCALIZER_INPUTS",
-                     new TankLocalizerInputsMessage(leftReadings, rightReadings));
+                    new TankLocalizerInputsMessage(leftReadings, rightReadings));
 
             if (!initialized) {
                 initialized = true;
@@ -420,7 +420,7 @@ public final class TankDrive {
                     Vector2dDual.constant(new Vector2d(0, 0), 3),
                     txWorldTarget.heading.velocity().plus(
                             PARAMS.turnGain * localizer.getPose().heading.minus(txWorldTarget.heading.value()) +
-                            PARAMS.turnVelGain * (robotVelRobot.angVel - txWorldTarget.heading.velocity().value())
+                                    PARAMS.turnVelGain * (robotVelRobot.angVel - txWorldTarget.heading.velocity().value())
                     )
             );
             driveCommandWriter.write(new DriveCommandMessage(command));
