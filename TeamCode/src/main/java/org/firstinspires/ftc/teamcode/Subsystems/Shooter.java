@@ -6,6 +6,9 @@ import com.acmerobotics.roadrunner.PoseVelocity2d;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;           // For Actions.runBlocking()
 
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -27,11 +30,20 @@ public class Shooter {
     public static double VELOCITY_STEP = 50.0;
     public static double HOOD_STEP = 0.1;
 
+    // LIMELIGHT APRILTAG RELOCALIZATION PARAMETERS
+    public static double LIMELIGHT_MOUNT_ANGLE_DEG = 50.0;  // upward pitch angle from horizontal (deg)
+    public static double LIMELIGHT_MOUNT_HEIGHT_IN = 12.9;  // camera lens height above floor (in)
+    public static double LIMELIGHT_X_OFFSET_IN = 0.0;       // FILLER: forward (+X) offset from robot center (in)
+    public static double LIMELIGHT_Y_OFFSET_IN = 0.0;       // FILLER: left (+Y) offset from robot center (in)
+    public static double LIMELIGHT_YAW_OFFSET_DEG = 0.0;    // FILLER: camera yaw offset from robot front (deg)
+    public static double APRILTAG_HEIGHT_IN = 49.5;         // AprilTag center height above floor (in)
+
     private final DcMotorEx flywheel1, flywheel2;
 
     public final Servo rightShooterHood, leftShooterHood;
 
     private final TankDrive drive;
+    private final Limelight3A limelight;
 
     // MANUAL TARGET VELOCITY
     private double targetVelocity = 50;
@@ -105,6 +117,12 @@ public class Shooter {
 
         rightShooterHood.setPosition(1.0);
         leftShooterHood.setPosition(0.0);
+
+        limelight = hardwareMap.tryGet(Limelight3A.class, "limelight");
+        if (limelight != null) {
+            limelight.setPollRateHz(100);
+            limelight.start();
+        }
 
         applyPIDF();
     }
@@ -756,6 +774,168 @@ public class Shooter {
     public void autoSetRPMFromDistance() {
 
         autoSetShooterFromDistance();
+    }
+
+    public void aprilTagRelocalization() {
+
+        if (drive == null || limelight == null) {
+            return;
+        }
+
+        LLResult result = limelight.getLatestResult();
+
+        if (result == null || !result.isValid()
+                || result.getFiducialResults().isEmpty()) {
+            return;
+        }
+
+        drive.updatePoseEstimate();
+
+        Pose2d currentPose = drive.localizer.getPose();
+
+        double robotHeading = currentPose.heading.toDouble();
+
+        // Limelight faces backward relative to robot front
+        double cameraHeading =
+                robotHeading
+                        + Math.PI
+                        + Math.toRadians(LIMELIGHT_YAW_OFFSET_DEG);
+
+        // Camera mounting offset relative to robot center
+        double cameraOffsetFieldX =
+                LIMELIGHT_X_OFFSET_IN * Math.cos(robotHeading)
+                        - LIMELIGHT_Y_OFFSET_IN * Math.sin(robotHeading);
+
+        double cameraOffsetFieldY =
+                LIMELIGHT_X_OFFSET_IN * Math.sin(robotHeading)
+                        + LIMELIGHT_Y_OFFSET_IN * Math.cos(robotHeading);
+
+        double heightDifference =
+                APRILTAG_HEIGHT_IN - LIMELIGHT_MOUNT_HEIGHT_IN;
+
+        if (heightDifference <= 0) {
+            return;
+        }
+
+        double sumRobotX = 0;
+        double sumRobotY = 0;
+        int validTagCount = 0;
+
+        for (LLResultTypes.FiducialResult fid :
+                result.getFiducialResults()) {
+
+            double tagX;
+            double tagY;
+
+            // BIO BUZZ APRILTAG FIELD COORDINATES
+            // X = perpendicular to hives
+            // Y = parallel to hives
+
+            switch (fid.getFiducialId()) {
+
+                case 30: tagX = -13; tagY = -6;  break;
+                case 31: tagX = -13; tagY = -10; break;
+                case 32: tagX = -13; tagY = -16; break;
+                case 33: tagX = -13; tagY = -20; break;
+
+                case 34: tagX = 13; tagY = -20; break;
+                case 35: tagX = 13; tagY = -16; break;
+                case 36: tagX = 13; tagY = -10; break;
+                case 37: tagX = 13; tagY = -6;  break;
+
+                case 38: tagX = 13; tagY = 6;  break;
+                case 39: tagX = 13; tagY = 10; break;
+                case 40: tagX = 13; tagY = 16; break;
+                case 41: tagX = 13; tagY = 20; break;
+
+                case 42: tagX = -13; tagY = 20; break;
+                case 43: tagX = -13; tagY = 16; break;
+                case 44: tagX = -13; tagY = 10; break;
+                case 45: tagX = -13; tagY = 6;  break;
+
+                default:
+                    continue;
+            }
+
+            // =====================================
+            // VERTICAL DISTANCE CALCULATION
+            // =====================================
+
+            double tyDegrees = fid.getTargetYDegrees();
+
+            double elevationAngle = Math.toRadians(
+                    LIMELIGHT_MOUNT_ANGLE_DEG - tyDegrees
+            );
+
+            double tanElevation = Math.tan(elevationAngle);
+
+            if (!Double.isFinite(tanElevation)
+                    || Math.abs(tanElevation) < 1e-4) {
+                continue;
+            }
+
+            double distance =
+                    heightDifference / tanElevation;
+
+            if (!Double.isFinite(distance) || distance <= 0) {
+                continue;
+            }
+
+            // =====================================
+            // HORIZONTAL ANGLE CALCULATION
+            // =====================================
+
+            double txDegrees = fid.getTargetXDegrees();
+
+            double horizontalAngle =
+                    cameraHeading - Math.toRadians(txDegrees);
+
+            // =====================================
+            // CAMERA FIELD POSITION
+            // =====================================
+
+            double cameraX =
+                    tagX - distance * Math.cos(horizontalAngle);
+
+            double cameraY =
+                    tagY - distance * Math.sin(horizontalAngle);
+
+            // =====================================
+            // ROBOT CENTER POSITION
+            // =====================================
+
+            double robotX = cameraX - cameraOffsetFieldX;
+            double robotY = cameraY - cameraOffsetFieldY;
+
+            if (!Double.isFinite(robotX)
+                    || !Double.isFinite(robotY)) {
+                continue;
+            }
+
+            sumRobotX += robotX;
+            sumRobotY += robotY;
+
+            validTagCount++;
+        }
+
+        // =====================================
+        // UPDATE ROAD RUNNER POSITION
+        // =====================================
+
+        if (validTagCount == 0) {
+            return;
+        }
+
+        double estimatedX = sumRobotX / validTagCount;
+        double estimatedY = sumRobotY / validTagCount;
+
+        drive.localizer.setPose(
+                new Pose2d(
+                        estimatedX,
+                        estimatedY,
+                        robotHeading
+                )
+        );
     }
 
     public void setStaticShooter(double leftVelocity, double rightVelocity, double leftHoodPos, double rightHoodPos) {

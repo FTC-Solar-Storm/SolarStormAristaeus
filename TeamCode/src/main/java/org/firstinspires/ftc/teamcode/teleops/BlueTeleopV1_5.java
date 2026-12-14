@@ -157,6 +157,10 @@ public class BlueTeleopV1_5 extends LinearOpMode {
                 drive.localizer.setPose(distance1 < distance2 ? pose1 : pose2);
             }
 
+            if (gamepad1.leftStickButtonWasPressed()) {
+                shooter.aprilTagRelocalization();
+            }
+
 
             if (gamepad1.left_stick_y + gamepad1.left_stick_x + gamepad1.right_stick_x > 0.1) {
                 intake.gate.setPosition(0.4);

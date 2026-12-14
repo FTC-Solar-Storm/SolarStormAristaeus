@@ -6,6 +6,9 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.PoseVelocity2d;
 import com.acmerobotics.roadrunner.Vector2d;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -14,6 +17,8 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.TankDrive;
+
+import java.util.Locale;
 
 @TeleOp(name = "SimpleDrive")
 public class simpledrive extends LinearOpMode {
@@ -30,6 +35,7 @@ public class simpledrive extends LinearOpMode {
         Intake intake = new Intake(hardwareMap, telemetry);
         Shooter shooter = new Shooter(hardwareMap, telemetry, drive);
         ColorVision vision = new ColorVision(hardwareMap);
+        Limelight3A limelight = hardwareMap.tryGet(Limelight3A.class, "limelight");
 
         waitForStart();
 
@@ -54,6 +60,7 @@ public class simpledrive extends LinearOpMode {
             // Target Hive Selection & Auto Shooter Distance Config
             if (gamepad2.xWasPressed()) shooter.cycleHiveTarget();
             if (gamepad2.aWasPressed()) shooter.autoSetShooterFromDistance();
+            if (gamepad1.leftStickButtonWasPressed()) shooter.aprilTagRelocalization();
 
             // Color Vision Auto Pickup
             boolean autoPickupActive = vision.updateAutoPickup(gamepad1.rightBumperWasPressed(), drive, intake);
@@ -116,6 +123,7 @@ public class simpledrive extends LinearOpMode {
             telemetry.addLine("Gamepad 2 X: Cycle Target Hive");
             telemetry.addLine("Gamepad 2 A: Auto-Set Shooter from Distance");
             telemetry.addLine("Gamepad 2 Right Bumper: Toggle Gate");
+            telemetry.addLine("Gamepad 1 Left Stick Click: AprilTag Relocalization");
 
             telemetry.addLine("\n========== SHOOTER/Intake ==========");
             telemetry.addData("Right Flywheel Vel", "%.1f", shooter.getFlywheel1Velocity());
@@ -130,6 +138,20 @@ public class simpledrive extends LinearOpMode {
             telemetry.addData("Heading Offset", "%.2f deg", shooter.getLastHeadingOffsetDeg());
             telemetry.addData("Aligned (±2.0°)", shooter.isHiveAligned() ? "YES" : "NO");
             telemetry.addData("Auto Align Active", shooter.isHiveAlignActive() ? "YES" : "NO");
+
+            telemetry.addLine("\n========== LIMELIGHT APRILTAG ==========");
+            LLResult llResult = (limelight != null) ? limelight.getLatestResult() : null;
+            if (llResult != null && llResult.isValid() && !llResult.getFiducialResults().isEmpty()) {
+                StringBuilder tags = new StringBuilder();
+                for (LLResultTypes.FiducialResult fid : llResult.getFiducialResults()) {
+                    if (tags.length() > 0) tags.append(", ");
+                    tags.append(fid.getFiducialId())
+                        .append(String.format(Locale.US, " (tx:%.1f, ty:%.1f)", fid.getTargetXDegrees(), fid.getTargetYDegrees()));
+                }
+                telemetry.addData("Visible Tags", tags.toString());
+            } else {
+                telemetry.addData("Visible Tags", "None");
+            }
 
             telemetry.update();
         }

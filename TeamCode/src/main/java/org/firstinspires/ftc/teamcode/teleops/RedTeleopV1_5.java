@@ -154,6 +154,10 @@ public class RedTeleopV1_5 extends LinearOpMode {
                 drive.localizer.setPose(distance1 < distance2 ? pose1 : pose2);
             }
 
+            if (gamepad1.leftStickButtonWasPressed()) {
+                shooter.aprilTagRelocalization();
+            }
+
 
 
 
